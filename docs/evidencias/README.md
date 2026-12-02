@@ -42,4 +42,4 @@ Para repetir: `docker compose exec app php artisan test`.
 
 ## Telas do sistema
 
-As capturas das telas usadas no Anexo do relatório estão em [`docs/telas/`](../telas/).
+As capturas das telas usadas no Apêndice C do relatório estão em [`docs/telas/`](../telas/).

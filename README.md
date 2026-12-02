@@ -8,7 +8,7 @@ O sistema substitui a planilha compartilhada e o caderno de anotações por um c
 
 | Material | Arquivo |
 |---|---|
-| Relatório técnico (versão final 1.5) | [`docs/Relatorio_MR_Biblioteca_v1.5.pdf`](docs/Relatorio_MR_Biblioteca_v1.5.pdf) e [`.docx`](docs/Relatorio_MR_Biblioteca_v1.5.docx) |
+| Relatório técnico (versão final 1.6) | [`docs/Relatorio_MR_Biblioteca_v1.6.pdf`](docs/Relatorio_MR_Biblioteca_v1.6.pdf) e [`.docx`](docs/Relatorio_MR_Biblioteca_v1.6.docx) |
 | Apresentação da banca (8 slides + reserva) | [`docs/apresentacao/Apresentacao_Banca_MR_Biblioteca.pptx`](docs/apresentacao/Apresentacao_Banca_MR_Biblioteca.pptx) |
 | Vídeo de demonstração (~1 min, acelerado) | [`docs/apresentacao/MR_Biblioteca_demonstracao_2x.mp4`](docs/apresentacao/MR_Biblioteca_demonstracao_2x.mp4) |
 | Vídeo de demonstração completo (~2 min) | [`docs/apresentacao/MR_Biblioteca_demonstracao.mp4`](docs/apresentacao/MR_Biblioteca_demonstracao.mp4) |
