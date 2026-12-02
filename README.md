@@ -61,6 +61,21 @@ php artisan serve
 
 Os e-mails ficam registrados em `storage/logs/laravel.log`.
 
+### Backup e restauração do banco
+
+Os dados ficam no volume Docker `db-data`. Para copiá-los, na pasta do projeto (Git Bash no Windows):
+
+```bash
+bash docker/backup.sh                                   # gera backups/biblioteca_AAAAMMDD_HHMMSS.sql.gz
+bash docker/restore.sh backups/biblioteca_AAAAMMDD_HHMMSS.sql.gz   # restaura (pede confirmação)
+```
+
+- O backup usa `mysqldump --single-transaction`, que copia os dados sem parar o sistema, confere se o arquivo terminou com "Dump completed" e apaga cópias com mais de 30 dias.
+- A restauração pede a confirmação `SIM`, faz antes um backup do estado atual (`antes_restauracao_...`) e depois aplica as migrations.
+- Guarde também uma cópia do arquivo `.env` (senhas e `APP_KEY`), que não vai para o GitHub.
+- Para backup diário automático no Windows, crie uma tarefa no Agendador de Tarefas que execute `"C:\Program Files\Git\bin\bash.exe" -c "cd ~/Projeto-individual-senai && bash docker/backup.sh"`. Em servidor Linux, use o `cron`: `0 2 * * * cd /caminho/do/projeto && bash docker/backup.sh`.
+- Mantenha uma cópia dos backups fora do servidor (outro disco ou nuvem da empresa).
+
 ### Acessos de exemplo
 
 | Perfil | E-mail | Senha |
