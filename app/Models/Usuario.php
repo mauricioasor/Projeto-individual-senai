@@ -38,7 +38,7 @@ class Usuario extends Authenticatable
     /** A tabela não tem coluna de "lembrar-me". */
     protected $rememberTokenName = '';
 
-    protected $fillable = ['nome', 'email', 'senha', 'tipo_perfil', 'situacao'];
+    protected $fillable = ['nome', 'email', 'senha', 'tipo_perfil', 'situacao', 'email_verificado_em'];
 
     protected $hidden = ['senha'];
 
@@ -54,8 +54,33 @@ class Usuario extends Authenticatable
             'senha' => 'hashed',
             'tentativas_login' => 'integer',
             'bloqueado_ate' => 'datetime',
+            'email_verificado_em' => 'datetime',
             'data_cadastro' => 'datetime',
         ];
+    }
+
+    /**
+     * Contas criadas pelo Administrador ou pelos dados de exemplo já nascem com o e-mail confirmado.
+     * Só o autocadastro informa email_verificado_em = null e exige a confirmação pelo link.
+     */
+    protected static function booted(): void
+    {
+        static::creating(function (Usuario $usuario) {
+            if (! array_key_exists('email_verificado_em', $usuario->getAttributes())) {
+                $usuario->email_verificado_em = now();
+            }
+        });
+    }
+
+    public function emailVerificado(): bool
+    {
+        return $this->email_verificado_em !== null;
+    }
+
+    /** Hash usado no link de confirmação: muda se o e-mail mudar. */
+    public function hashVerificacao(): string
+    {
+        return sha1($this->email);
     }
 
     /** E-mail sempre em minúsculas, sem espaços (RN02). */

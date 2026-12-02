@@ -27,6 +27,9 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/cadastro', [CadastroController::class, 'create'])->name('cadastro');
     Route::post('/cadastro', [CadastroController::class, 'store'])->middleware('throttle:10,1')->name('cadastro.store');
+    Route::get('/cadastro/confirmar/{usuario}/{hash}', [CadastroController::class, 'verificar'])->name('cadastro.verificar');
+    Route::get('/cadastro/reenviar', [CadastroController::class, 'reenviarForm'])->name('cadastro.reenviar');
+    Route::post('/cadastro/reenviar', [CadastroController::class, 'reenviar'])->middleware('throttle:5,1')->name('cadastro.reenviar.enviar');
 
     Route::get('/esqueci-senha', [RecuperacaoSenhaController::class, 'create'])->name('senha.solicitar');
     Route::post('/esqueci-senha', [RecuperacaoSenhaController::class, 'store'])->middleware('throttle:5,1')->name('senha.enviar');

@@ -4,7 +4,7 @@
 @section('conteudo')
 <div class="login-headline">
   <h1>Criar conta</h1>
-  <p>Use o seu e-mail corporativo (&#64;{{ $dominio }}). A conta é criada com o perfil de colaborador.</p>
+  <p>Use o seu e-mail corporativo (&#64;{{ $dominio }}). A conta é criada com o perfil de colaborador e só pode ser usada depois que você confirmar o e-mail pelo link que enviaremos.</p>
 </div>
 
 <form method="POST" action="{{ route('cadastro.store') }}" novalidate>

@@ -72,6 +72,12 @@ class LoginController extends Controller
             return $this->falha($request, 'Sua conta está inativa. Procure o administrador da biblioteca.');
         }
 
+        // RN04 – autocadastro só entra depois de confirmar o e-mail
+        if (! $usuario->emailVerificado()) {
+            return back()->withErrors(['email' => 'Confirme seu e-mail antes de entrar. Use o link que enviamos ou solicite um novo em "Reenviar confirmação".'])
+                ->with('mostrar_reenvio', true)->onlyInput('email');
+        }
+
         $usuario->forceFill(['tentativas_login' => 0, 'bloqueado_ate' => null])->save();
 
         Auth::login($usuario);

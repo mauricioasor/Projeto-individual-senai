@@ -32,6 +32,9 @@ return [
     // RN07 – validade do link de redefinição de senha
     'token_minutos' => 30,
 
+    // RN04 – validade do link de confirmação do e-mail no autocadastro
+    'verificacao_minutos' => 60,
+
     // R.N.F. 13 – paginação
     'itens_por_pagina' => 10,
 

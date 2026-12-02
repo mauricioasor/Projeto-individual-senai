@@ -32,6 +32,9 @@
 
   <button type="submit" class="btn btn-primary w-100 fw-semibold mb-3 btn-entrar">Entrar</button>
 
+  @if (session('mostrar_reenvio'))
+    <p class="text-center small mb-2"><a href="{{ route('cadastro.reenviar') }}" class="fw-semibold text-decoration-none">Reenviar confirmação de e-mail</a></p>
+  @endif
   <p class="text-center small mb-0">Ainda não tem conta? <a href="{{ route('cadastro') }}" class="fw-semibold text-decoration-none">Cadastre-se</a></p>
 </form>
 @endsection
