@@ -8,8 +8,19 @@ Autenticacao (Tests\Feature\Autenticacao)
 
 Cadastro (Tests\Feature\Cadastro)
  [x] Colaborador cria conta com email corporativo e perfil usuario
+ [x] Conta nao confirmada nao entra
+ [x] Link de confirmacao libera o login
+ [x] Link alterado ou expirado e recusado
+ [x] Reenvio de confirmacao tem resposta generica
+ [x] Usuario criado pelo administrador ja vem confirmado
  [x] Email fora do dominio e recusado
  [x] Email repetido e recusado
+
+Cadastros Apoio (Tests\Feature\CadastrosApoio)
+ [x] Usuario com emprestimos nao e excluido
+ [x] Categoria cadastrada e protegida quando vinculada
+ [x] Painel do colaborador mostra os proprios emprestimos
+ [x] Historico lista somente os proprios emprestimos
 
 Devolucao (Tests\Feature\Devolucao)
  [x] Devolucao com tres dias de atraso gera contribuicao de tres reais

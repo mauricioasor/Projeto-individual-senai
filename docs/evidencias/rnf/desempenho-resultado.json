@@ -1,0 +1,72 @@
+[
+ {
+  "nome": "Catálogo, 1ª página (5.000 títulos)",
+  "url": "/catalogo",
+  "status": 200,
+  "mediana": 18.935200500000008,
+  "max": 30.28530999999998
+ },
+ {
+  "nome": "Catálogo, busca por título",
+  "url": "/catalogo?q=Arquitetura",
+  "status": 200,
+  "mediana": 22.83283,
+  "max": 31.569376000000034
+ },
+ {
+  "nome": "Catálogo, busca por autor",
+  "url": "/catalogo?q=Autor%20de%20Teste%2017",
+  "status": 200,
+  "mediana": 21.955986999999936,
+  "max": 24.68687299999999
+ },
+ {
+  "nome": "Catálogo, busca por ISBN",
+  "url": "/catalogo?q=9781000025",
+  "status": 200,
+  "mediana": 21.698063000000047,
+  "max": 29.189677999999958
+ },
+ {
+  "nome": "Catálogo, filtro categoria + disponíveis",
+  "url": "/catalogo?categoria=1&disponibilidade=disponivel",
+  "status": 200,
+  "mediana": 14.861216500000069,
+  "max": 17.488477000000103
+ },
+ {
+  "nome": "Catálogo, página 500 (última)",
+  "url": "/catalogo?page=500",
+  "status": 200,
+  "mediana": 17.700950000000034,
+  "max": 20.1291819999999
+ },
+ {
+  "nome": "Painel do administrador",
+  "url": "/admin/painel",
+  "status": 200,
+  "mediana": 17.476604500000008,
+  "max": 21.096885000000157
+ },
+ {
+  "nome": "Lista de empréstimos",
+  "url": "/admin/emprestimos",
+  "status": 200,
+  "mediana": 15.264467000000081,
+  "max": 19.932829999999967
+ },
+ {
+  "nome": "Relatório de 12 meses (tela)",
+  "url": "/admin/relatorios/emprestimos?inicio=2025-12-01&fim=2026-12-02",
+  "status": 200,
+  "mediana": 40.14101049999999,
+  "max": 54.26381399999991
+ },
+ {
+  "nome": "Relatório de 12 meses (CSV)",
+  "url": "/admin/relatorios/emprestimos/exportar/csv?inicio=2025-12-01&fim=2026-12-02",
+  "status": 200,
+  "mediana": 66.48942450000004,
+  "max": 83.00862400000005
+ }
+]
